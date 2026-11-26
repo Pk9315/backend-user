@@ -24,7 +24,7 @@ function seedData(){
         }
     }
     catch(error){
-
+        console.log(error)
     }
 }
 seedData()

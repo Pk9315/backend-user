@@ -4,28 +4,18 @@ const cors = require("cors");
 const app = express();
 
 // Middleware
-app.use(express.json());
 app.use(cors());
+app.use(express.json());
+
 const {initializeDatabase} = require("./db/db.connect")
 const Movie = require("./models/movie.models")
 
 initializeDatabase();
 
+app.get("/", (req,res) =>{
+    res.send("All movies are present in the database")
+})
 
-// const newMovie =  {
-//     title: "karan arjun",
-//     releaseYear: 1995,
-//     genre: ["Drama"],
-//     director: "Aditya Kumar Chopra",
-//     actors: ["Salman khan", "Kajol"],
-//     language: ["Hindi"],
-//     country: "India",
-//     rating: 9.5,
-//     plot: "that movie was based on the rebirth of two brothers.",
-//     awards: "IFA Filmfare Awards",
-//     posterUrl: "https://example.com/poster1.jpg",
-//     trailerUrl: "https://example.com/trailer1.mp4",
-//   }
 
  async function createdMovie(newMovie) {
     try{
@@ -49,12 +39,6 @@ app.post("/movies", async(req,res) =>{
         res.status(500).json({error: "Failed to add movie"})
     }
 })
-
-// GET
-// app.get("/movies", (req,res) =>{
-//     res.send("This is for Movies")
-// })
-// find a movie with particular title
 
 async function readMovieTitle(movieTitle){
     try{
@@ -88,7 +72,7 @@ async function readAllMovies(){
         return readAllMovie
     }
     catch(error){
-        console.log(error)
+        throw error
     }
 }
 // readAllMovies()
@@ -105,9 +89,6 @@ app.get("/movies", async(req,res) =>{
         res.status(500).json({error: "Failed to fetching data"})
     }
 })
-
-
-
 
 // get a movie by director Name
 async function readByDirector(directorName){

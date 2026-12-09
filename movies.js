@@ -36,6 +36,7 @@ app.post("/movies", async(req,res) =>{
         res.status(201).json({message: "Movie Added Successfully.", movies: savedMovie})
     }
     catch(error){
+        console.error("Error while adding movie:", error);
         res.status(500).json({error: "Failed to add movie"})
     }
 })

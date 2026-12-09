@@ -2,37 +2,12 @@ const express = require("express")
 const app = express()
 const cors = require("cors")
 const {initializeDatabase} = require("./db/db.connect")
-// const fs = require("fs")
 const Book = require("./models/books.models")
 
 app.use(express.json())
 app.use(cors())
 initializeDatabase()
 
-// const jsonData = fs.readFileSync("books.json", "utf-8")
-// const booksData = JSON.parse(jsonData)
-// function bookData(){
-//     try{
-//         for(const book of booksData){
-//             const newBook = new Book({
-//                 title: book.title,
-//                 author: book.author,
-//                 publishedYear: book.publishedYear,
-//                 genre: book.genre,
-//                 language: book.language,
-//                 country: book.country,
-//                 rating: book.rating,
-//                 summary: book.summary,
-//                 coverImageUrl: book.coverImageUrl,
-//             })
-//             newBook.save()
-//         }
-//     }catch(error){
-//         console.log("error seeding the data", error)
-//     }
-
-// }
-// bookData()
 
 // write a GET Api
 app.get("/", (req,res) =>{
@@ -136,7 +111,7 @@ async function readAllBookByAuthor(authorName){
 app.get("/books/author/:authorName", async(req,res) =>{
     try{
         const savedAuthor = await readAllBookByAuthor(req.params.authorName)
-        if(savedAuthor != 0){
+        if(savedAuthor.length > 0){
             res.json(savedAuthor)
         }else{
             res.status(404).json({error: "Author not found"})
@@ -163,7 +138,7 @@ async function readAllBookByGenre(bookGenre){
 app.get("/books/genre/:bookGenre", async(req,res) =>{
     try{
         const savedGenre = await readAllBookByGenre(req.params.bookGenre)
-        if(savedGenre){
+        if(savedGenre.length > 0){
             res.json(savedGenre)
         }else{
             res.status(404).json({error: "Book genre not found"})
@@ -190,7 +165,7 @@ async function readAllBookByRelease(releaseYear){
 app.get("/books/publishedYear/:releaseYear", async(req,res) =>{
     try{
         const bookReleaseYear = await readAllBookByRelease(req.params.releaseYear)
-        if(bookReleaseYear){
+        if(bookReleaseYear.length > 0){
             res.json(bookReleaseYear)
         }else{
             res.status(400).json({error: "Book is not found"})

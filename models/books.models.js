@@ -14,10 +14,10 @@ const booksSchema = new mongoose.Schema(
             type: Number,
             required: true,
         },
-        genre: [{
+        genre: {
             type: String,
-            enum:[ 'Autobiography','Fiction', 'Non-fiction', 'Mystery', 'Thriller', 'Science Fiction', 'Fantasy', 'Romance', 'Historical', 'Biography', 'Self-help', 'Business', 'Other']
-        }],
+            enum:[ 'Autobiography','Fiction', 'Non-fiction', 'Mystery', 'Thriller', 'Science Fiction', 'Fantasy', 'Rommance', 'Historical', 'Biography', 'Self-help', 'Business', 'Other'],
+        },
         language: {
             type: String,
             required: true,

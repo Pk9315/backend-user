@@ -153,7 +153,7 @@ app.get("/books/genre/:bookGenre", async(req,res) =>{
 // Write a function for the book and return the data which is realease 
 async function readAllBookByRelease(releaseYear){
     try{
-        const savedRelease = await Book.findOne({publishedYear: releaseYear})
+        const savedRelease = await Book.find({publishedYear: releaseYear})
         return savedRelease
     }
     catch(error){
